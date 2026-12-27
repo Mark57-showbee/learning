@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 女友</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/atom-one-dark.min.css" />
+</head>
+<body>
+  <!-- 设置界面：选择女友类型 + 起名字 -->
+  <div class="setup-screen" id="setupScreen">
+    <div class="setup-card">
+      <div class="setup-emoji">💖</div>
+      <h1>你的 AI 女友</h1>
+      <p class="setup-sub">选一种性格，给她起个名字，开始恋爱吧～</p>
+
+      <label class="field-label" for="nameInput">她的名字</label>
+      <input id="nameInput" class="name-input" type="text" maxlength="12"
+             placeholder="例如：小美、樱酱…（留空用默认名）" />
+
+      <label class="field-label">女友类型</label>
+      <div class="persona-grid" id="personaGrid">
+        <button class="persona-card active" data-persona="温柔" data-emoji="🌷">
+          <span class="persona-emoji">🌷</span>
+          <span class="persona-name">温柔</span>
+          <span class="persona-desc">体贴入微，轻声细语</span>
+        </button>
+        <button class="persona-card" data-persona="犀利" data-emoji="🗡️">
+          <span class="persona-emoji">🗡️</span>
+          <span class="persona-name">犀利</span>
+          <span class="persona-desc">毒舌吐槽，刀子嘴豆腐心</span>
+        </button>
+        <button class="persona-card" data-persona="暴躁" data-emoji="🔥">
+          <span class="persona-emoji">🔥</span>
+          <span class="persona-name">暴躁</span>
+          <span class="persona-desc">易燃易炸，需要哄</span>
+        </button>
+        <button class="persona-card" data-persona="害羞" data-emoji="😳">
+          <span class="persona-emoji">😳</span>
+          <span class="persona-name">害羞</span>
+          <span class="persona-desc">容易脸红，欲言又止</span>
+        </button>
+      </div>
+
+      <button class="start-btn" id="startBtn">开始恋爱 💘</button>
+    </div>
+  </div>
+
+  <!-- 聊天界面 -->
+  <div class="chat-container hidden" id="chatContainer">
+    <header class="chat-header">
+      <div class="header-left">
+        <div class="avatar" id="avatar">💖</div>
+        <div class="header-text">
+          <h1 id="gfName">AI 女友</h1>
+          <p class="status" id="status"><span class="dot"></span>连接中…</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="clear-btn" id="changeBtn" title="更换女友">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          换个女友
+        </button>
+        <button class="clear-btn" id="clearBtn" title="新建对话">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          新建对话
+        </button>
+      </div>
+    </header>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="input-area">
+      <div class="input-box">
+        <textarea id="input" rows="1"
+                  placeholder="和她说点什么… Enter 发送，Shift+Enter 换行"></textarea>
+        <button id="sendBtn" class="send-btn" title="发送">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+      <p class="hint">你的 AI 女友随时在线，聊天内容由 AI 生成，请理性看待</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.2/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
+  <script src="/static/js/script.js"></script>
+</body>
+</html>
